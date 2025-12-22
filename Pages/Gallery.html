@@ -2,23 +2,88 @@
 <html>
 <head>
 <title>Page Title</title>
+<link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
 <h1>Gallery</h1>
-<img src="../Photo/4.jpg" alt="pug">
-<img src="../Photo/pug dog.png" alt="pug">
-<img src="../Photo/2.jpg" alt="pug and cookie">
-<img src="../Photo/6.jpg" alt="a pug behind a laptop">
-<img src="../Photo/5.jpg" alt="a pug behind a laptop">
-<img src="../Photo/3.jpg" alt="pug in a boot">
-<img src="../Photo/group-playful-pugs.webp" alt="pugs in nature">
+
+<a href="../Pugs.html">Main page</a>
+<a href="Contact.html">Contact</a>
+
 <img src="../Photo/pug-dressed-as-santa.webp" alt="pugs pdressed as santa">
 <img src="../Photo/delightful.webp" alt="New Year's pugs">
 <img src="../Photo/two-pugs-dressed-christmas.webp" alt="two pugs dressed christmas">
 
-<a href="../Pugs.html">Main page</a>
-<a href="Contact.html">Contact</a>
+
+
+
+
+
+
+
+
+<h1></h1>
+
+<div class="gallery">
+  <img src="../Photo/image.1.avif" alt="Businka" class="gallery-item" onclick="openModal('modal1', 'Cinque Terre')">
+  <img src="../Photo/4.jpg" alt="Forest" class="gallery-item" onclick="openModal('modal2', 'Forest')">
+  <img src="../Photo/2.jpg" alt="Pug and cookie" class="gallery-item" onclick="openModal('modal3', 'Nothern Lights')">
+  <img src="../Photo/6.jpg" alt="A pug behind a laptop" class="gallery-item" onclick="openModal('modal4', 'Mountains')">
+</div>
+
+<div id="modal1" class="modal">
+  <span class="close" onclick="closeModal('modal1')">&times;</span>
+  <img src="../Photo/image.1.avif" alt="Businka" class="modal-content">
+  <div class="caption"></div>
+</div>
+
+<div id="modal2" class="modal">
+  <span class="close" onclick="closeModal('modal2')">&times;</span>
+  <img src="../Photo/4.jpg" alt="Pug" class="modal-content">
+  <div class="caption"></div>
+</div>
+
+<div id="modal3" class="modal">
+  <span class="close" onclick="closeModal('modal3')">&times;</span>
+  <img src="../Photo/2.jpg" alt="Pug and cookie" class="modal-content">
+  <div class="caption"></div>
+</div>
+
+<div id="modal4" class="modal">
+  <span class="close" onclick="closeModal('modal4')">&times;</span>
+  <img src="../Photo/6.jpg" alt="A pug behind a laptop" class="modal-content">
+  <div class="caption"></div>
+</div>
+
+<script>
+function openModal(modalId, caption) {
+  let modal = document.getElementById(modalId);
+  modal.style.display = "flex";
+  modal.classList.add("show");
+  let message = modal.querySelector(".caption");
+  message.innerText = caption;
+}
+
+function closeModal(modalId) {
+  let modal = document.getElementById(modalId);
+  modal.classList.remove("show");
+  setTimeout(function () {
+    modal.style.display = "none";
+    modal.querySelector(".caption").innerText = "";
+  }, 300);
+}
+</script>
+
+
+
+
+
+
+
+
+<h1></h1>
+
 
 </body>
 </html>
